@@ -9,7 +9,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import br.edu.ifsp.scl.sc3044599.postviewer.ui.details.PostDetailsRoute
 import br.edu.ifsp.scl.sc3044599.postviewer.ui.posts.PostsRoute
-import java.util.Map.entry
 
 private const val POSTS_ROUTE = "posts"
 private const val POST_ID = "postId"
