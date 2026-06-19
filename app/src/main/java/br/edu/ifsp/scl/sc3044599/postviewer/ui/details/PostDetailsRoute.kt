@@ -23,6 +23,12 @@ fun PostDetailsRoute(
         onBackClick = onBackClick,
         onRetryClick = {
             viewModel.loadComments(postId)
+        },
+        onAddComment = { body ->
+            viewModel.addComment(
+                postId = postId,
+                body = body
+            )
         }
     )
 }

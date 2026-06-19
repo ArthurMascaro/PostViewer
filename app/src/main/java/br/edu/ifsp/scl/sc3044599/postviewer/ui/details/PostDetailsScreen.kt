@@ -26,6 +26,7 @@ fun PostDetailsScreen(
     uiState: PostDetailsUiState,
     onBackClick: () -> Unit,
     onRetryClick: () -> Unit,
+    onAddComment: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -41,6 +42,13 @@ fun PostDetailsScreen(
                     }
                 }
             )
+        },
+        bottomBar = {
+            if (!uiState.isLoading && uiState.errorMessage == null) {
+                AddCommentForm(
+                    onAddComment = onAddComment
+                )
+            }
         }
     ) { innerPadding ->
         PostDetailsContent(
@@ -133,7 +141,8 @@ private fun PostDetailsScreenPreview() {
                 )
             ),
             onBackClick = {},
-            onRetryClick = {}
+            onRetryClick = {},
+            onAddComment = {}
         )
     }
 }
