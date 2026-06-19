@@ -15,4 +15,8 @@ class PostRepository(
     suspend fun getComments(postId: Int): List<CommentDto> {
         return postApi.getComments(postId)
     }
+
+    suspend fun getAllComments(): List<CommentDto>{
+        return postApi.getComments()
+    }
 }

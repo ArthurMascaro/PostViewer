@@ -15,6 +15,7 @@ fun PostsRoute(
     PostsScreen(
         uiState = uiState,
         onPostClick = onPostClick,
-        onRetryClick = viewModel::loadPosts
+        onRetryClick = viewModel::loadPosts,
+        onSearchChange = viewModel::searchPosts
     )
 }

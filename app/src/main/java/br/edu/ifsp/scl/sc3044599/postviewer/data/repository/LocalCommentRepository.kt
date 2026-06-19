@@ -12,6 +12,10 @@ class LocalCommentRepository(
         return dao.getComments(postId)
     }
 
+    fun getAllComments(): Flow<List<LocalCommentEntity>>{
+        return dao.getAllComments()
+    }
+
     suspend fun addComment(
         postId: Int,
         body: String

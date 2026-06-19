@@ -10,6 +10,9 @@ interface PostApi {
     @GET("posts")
     suspend fun getPosts(): List<PostDto>
 
+    @GET("comments")
+    suspend fun getComments(): List<CommentDto>
+
     @GET("posts/{postId}/comments")
     suspend fun getComments(
         @Path("postId") postId: Int

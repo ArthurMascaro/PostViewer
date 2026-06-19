@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -13,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -29,6 +31,7 @@ fun PostsScreen(
     uiState: PostsUiState,
     onPostClick: (Int) -> Unit,
     onRetryClick: () -> Unit,
+    onSearchChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -47,6 +50,7 @@ fun PostsScreen(
                 uiState = uiState,
                 onPostClick = onPostClick,
                 onRetryClick = onRetryClick,
+                onSearchChange = onSearchChange,
                 modifier = Modifier.padding(innerPadding)
             )
     }
@@ -57,6 +61,7 @@ private fun PostsContent(
     uiState: PostsUiState,
     onPostClick: (Int) -> Unit,
     onRetryClick: () -> Unit,
+    onSearchChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     when {
@@ -72,16 +77,34 @@ private fun PostsContent(
             )
         }
 
-        uiState.posts.isEmpty() -> {
-            EmptyContent(modifier)
-        }
-
         else -> {
-            PostsList(
-                posts = uiState.posts,
-                onPostClick = onPostClick,
-                modifier = modifier
-            )
+            Column(
+                modifier = modifier.fillMaxSize()
+            ) {
+                OutlinedTextField(
+                    value = uiState.searchText,
+                    onValueChange = onSearchChange,
+                    label = {
+                        Text(text = "Buscar por título")
+                    },
+                    singleLine = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                )
+
+                if (uiState.posts.isEmpty()) {
+                    EmptyContent(
+                        modifier = Modifier.weight(1f),
+                    )
+                } else {
+                    PostsList(
+                        posts = uiState.posts,
+                        onPostClick = onPostClick,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
         }
     }
 }
@@ -167,7 +190,8 @@ private fun PostsLoadingPreview() {
         PostsScreen(
             uiState = PostsUiState(isLoading = true),
             onPostClick = {},
-            onRetryClick = {}
+            onRetryClick = {},
+            onSearchChange = {}
         )
     }
 }
@@ -182,7 +206,8 @@ private fun PostsEmptyPreview() {
                 posts = emptyList()
             ),
             onPostClick = {},
-            onRetryClick = {}
+            onRetryClick = {},
+            onSearchChange = {}
         )
     }
 }
@@ -197,7 +222,8 @@ private fun PostsErrorPreview() {
                 errorMessage = "Erro ao carregar Posts"
             ),
             onPostClick = {},
-            onRetryClick = {}
+            onRetryClick = {},
+            onSearchChange = {}
         )
     }
 }
@@ -213,17 +239,20 @@ private fun PostsScreenPreview() {
                     PostUiModel(
                         id = 1,
                         title = "Primeiro post",
-                        body = "Conteúdo do primeiro post."
+                        body = "Conteúdo do primeiro post.",
+                        commentsCount = 5
                     ),
                     PostUiModel(
                         id = 2,
                         title = "Segundo post",
-                        body = "Conteúdo do segundo post."
+                        body = "Conteúdo do segundo post.",
+                        commentsCount = 7
                     )
                 )
             ),
             onPostClick = {},
-            onRetryClick = {}
+            onRetryClick = {},
+            onSearchChange = {}
         )
     }
 }

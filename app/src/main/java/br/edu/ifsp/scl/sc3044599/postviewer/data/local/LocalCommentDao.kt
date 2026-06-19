@@ -21,4 +21,12 @@ interface LocalCommentDao {
         """
     )
     fun getComments(postId: Int): Flow<List<LocalCommentEntity>>
+
+    @Query("""
+        SELECT
+            *
+        FROM local_comments
+        ORDER BY id ASC
+    """)
+    fun getAllComments(): Flow<List<LocalCommentEntity>>
 }
