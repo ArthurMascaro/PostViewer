@@ -2,11 +2,15 @@ package br.edu.ifsp.scl.sc3044599.postviewer.ui.details
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -70,6 +74,18 @@ private fun PostDetailsContent(
             LoadingContent(modifier)
         }
 
+        uiState.errorMessage != null -> {
+            ErrorContent(
+                message = uiState.errorMessage,
+                onRetryClick = onRetryClick,
+                modifier = modifier
+            )
+        }
+
+        uiState.comments.isEmpty() -> {
+            EmptyContent(modifier)
+        }
+
         else -> {
             CommentsList(
                 comments = uiState.comments,
@@ -88,6 +104,43 @@ private fun LoadingContent(
         modifier = modifier.fillMaxSize()
     ) {
         CircularProgressIndicator()
+    }
+}
+
+@Composable
+private fun ErrorContent(
+    message: String,
+    onRetryClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.fillMaxSize()
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(24.dp)
+        ) {
+            Text(text = message)
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(onClick = onRetryClick) {
+                Text(text = "Tentar novamente")
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyContent(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.fillMaxSize()
+    ) {
+        Text(text = "Nenhum comentário encontrado.")
     }
 }
 
