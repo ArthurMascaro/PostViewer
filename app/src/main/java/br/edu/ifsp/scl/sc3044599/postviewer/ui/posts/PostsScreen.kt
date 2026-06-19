@@ -75,6 +75,10 @@ private fun PostsContent(
             )
         }
 
+        uiState.posts.isEmpty() -> {
+            EmptyContent(modifier)
+        }
+
         else -> {
             PostsList(
                 posts = uiState.posts,
@@ -123,6 +127,18 @@ private fun ErrorContent (
 }
 
 @Composable
+private fun EmptyContent(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.fillMaxSize()
+    ) {
+        Text(text = "Nenhum post encontrado")
+    }
+}
+
+@Composable
 private fun PostsList(
     posts: List<PostUiModel>,
     onPostClick: (Int) -> Unit,
@@ -153,6 +169,21 @@ private fun PostsLoadingPreview() {
     PostViewerTheme {
         PostsScreen(
             uiState = PostsUiState(isLoading = true),
+            onPostClick = {},
+            onRetryClick = {}
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PostsEmptyPreview() {
+    PostViewerTheme {
+        PostsScreen(
+            uiState = PostsUiState(
+                isLoading = false,
+                posts = emptyList()
+            ),
             onPostClick = {},
             onRetryClick = {}
         )
