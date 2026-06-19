@@ -1,6 +1,6 @@
 # PostViewer
 
-Projeto desenvolvido para a disciplina de Programação para Dispositivos Móveis.
+Projeto desenvolvido por Arthur Mascaro, matrícula SC3044599, para a disciplina de Programação para Dispositivos Móveis.
 
 ## Sobre o aplicativo
 
