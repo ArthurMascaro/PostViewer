@@ -3,11 +3,15 @@ package br.edu.ifsp.scl.sc3044599.postviewer.ui.posts
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -16,6 +20,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.edu.ifsp.scl.sc3044599.postviewer.ui.theme.PostViewerTheme
@@ -62,6 +67,14 @@ private fun PostsContent(
             LoadingContent(modifier)
         }
 
+        uiState.errorMessage != null -> {
+            ErrorContent(
+                message = uiState.errorMessage,
+                onRetryClick,
+                modifier
+            )
+        }
+
         else -> {
             PostsList(
                 posts = uiState.posts,
@@ -84,6 +97,30 @@ private fun LoadingContent(
     }
 }
 
+@Composable
+private fun ErrorContent (
+    message: String,
+    onRetryClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.fillMaxSize()
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(24.dp)
+        ) {
+            Text(text = message)
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(onClick = onRetryClick) {
+                Text(text = "Tentar novamente")
+            }
+        }
+    }
+}
 
 @Composable
 private fun PostsList(
@@ -116,6 +153,21 @@ private fun PostsLoadingPreview() {
     PostViewerTheme {
         PostsScreen(
             uiState = PostsUiState(isLoading = true),
+            onPostClick = {},
+            onRetryClick = {}
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PostsErrorPreview() {
+    PostViewerTheme {
+        PostsScreen(
+            uiState = PostsUiState(
+                isLoading = false,
+                errorMessage = "Erro ao carregar Posts"
+            ),
             onPostClick = {},
             onRetryClick = {}
         )
