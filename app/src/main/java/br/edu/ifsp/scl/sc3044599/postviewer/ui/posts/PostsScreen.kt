@@ -2,16 +2,19 @@ package br.edu.ifsp.scl.sc3044599.postviewer.ui.posts
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -38,13 +41,49 @@ fun PostsScreen(
         }
     ) {
         innerPadding ->
-            PostsList(
-                posts = uiState.posts,
+            PostsContent(
+                uiState = uiState,
                 onPostClick = onPostClick,
+                onRetryClick = onRetryClick,
                 modifier = Modifier.padding(innerPadding)
             )
     }
 }
+
+@Composable
+private fun PostsContent(
+    uiState: PostsUiState,
+    onPostClick: (Int) -> Unit,
+    onRetryClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    when {
+        uiState.isLoading -> {
+            LoadingContent(modifier)
+        }
+
+        else -> {
+            PostsList(
+                posts = uiState.posts,
+                onPostClick = onPostClick,
+                modifier = modifier
+            )
+        }
+    }
+}
+
+@Composable
+private fun LoadingContent(
+    modifier: Modifier = Modifier
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier.fillMaxSize()
+    ) {
+        CircularProgressIndicator()
+    }
+}
+
 
 @Composable
 private fun PostsList(
@@ -71,6 +110,17 @@ private fun PostsList(
     }
 }
 
+@Preview(showBackground = true)
+@Composable
+private fun PostsLoadingPreview() {
+    PostViewerTheme {
+        PostsScreen(
+            uiState = PostsUiState(isLoading = true),
+            onPostClick = {},
+            onRetryClick = {}
+        )
+    }
+}
 
 @Preview(showBackground = true)
 @Composable
